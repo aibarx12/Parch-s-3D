@@ -1,0 +1,6 @@
+{
+  "name": "Parchís Clásico 3D",
+  "description": "Juego clásico español del Parchís en 3D con física real de dado, entornos animados, cubiletes personalizables y sonido procedural.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Desplazamiento vertical fluido en dispositivos móviles / pantallas táctiles */
+.touch-scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+@keyframes commentatorPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.commentator-pop {
+  animation: commentatorPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tauntPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.taunt-pop {
+  animation: tauntPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rollCtaGlow {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: translateY(0);
+  }
+  50% {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-roll-active {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #ea580c 100%);
+  animation: rollCtaGlow 2.1s ease-in-out infinite;
+}
+
+@keyframes turnBannerEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  26% {
+    transform: translateY(0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.92);
+  }
+}
+
+.turn-banner-enter {
+  animation: turnBannerEnter 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes turnDockEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.turn-dock-enter {
+  animation: turnDockEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commentator-pop,
+  .taunt-pop,
+  .btn-roll-active,
+  .turn-banner-enter,
+  .turn-dock-enter {
+    animation: none !important;
+  }
+}
